@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+    <!-- FIX: Removed ../ since files are in same directory -->
+    <link rel="stylesheet" href="task_manager.css">
+</head>
+<body>
+
+    <main class="main">
+        <section class="content" aria-labelledby="appTitle">
+            <h1 id="appTitle">📝 Task Schedule</h1>
+            
+            <!-- FIX: Added novalidate for custom validation -->
+            <form id="todoForm" class="todo-input-group" novalidate>
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="task" 
+                        placeholder="Add a new task..." 
+                        aria-label="New task input"
+                        aria-describedby="inputHelp"
+                        autofocus
+                        maxlength="200"
+                    >
+                    <!-- FIX: Added error message for validation -->
+                    <small id="inputHelp" class="error-message" aria-live="polite"></small>
+                </div>
+                <button type="submit" aria-label="Add task">Add</button>
+            </form>
+
+            <div class="todo-list">
+                <!-- FIX: Added role for accessibility -->
+                <p id="emptyMessage" class="empty-message" role="status">
+                    No tasks yet. Add one to get started!
+                </p>
+                <!-- FIX: Added aria-label -->
+                <ul id="list" aria-label="Task list"></ul>
+            </div>
+            
+            <!-- FIX: Added task counter -->
+            <div class="task-stats" aria-live="polite">
+                <span id="taskCount">0 tasks</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- FIX: Removed ../ since files are in same directory -->
+    <script src="task_manager.js"></script>
+</body>
+</html>
